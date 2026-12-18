@@ -12,10 +12,23 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/src/stylesheets/output.css">
   <script src="/src/scripts/common.js"></script>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-  </script>
   <script src="/src/scripts/media-gallery.js"></script>
+  <style>
+    /* Boise State blue and orange, scoped to this page */
+    .bsu { --bsu-blue: #0033a0; --bsu-orange: #d64309; }
+    .bsu h3 { color: var(--bsu-blue); border-left: 5px solid var(--bsu-orange); padding-left: .6rem; }
+    .bsu h4 { color: var(--bsu-blue); }
+    .bsu .see-more-details-button { background: var(--bsu-blue); }
+    .bsu .see-more-details-button:hover { background: var(--bsu-orange); }
+    .bsu .bsu-accent { color: var(--bsu-orange); }
+    .bsu .bsu-stat { background: var(--bsu-blue); color: #fff; border-radius: .5rem; padding: 1rem; text-align: center; border-bottom: 4px solid var(--bsu-orange); }
+    .bsu .bsu-card { background: #f4f6fb; border-top: 4px solid var(--bsu-orange); border-radius: .5rem; padding: 1rem; }
+    .bsu .bsu-callout { background: #fff4ee; border: 1px solid #f7c3a8; }
+    .bsu .bsu-callout i { color: var(--bsu-orange); }
+    .bsu table thead { background: var(--bsu-blue); color: #fff; }
+    .bsu .bsu-met { color: var(--bsu-blue); }
+    .bsu ul.list-disc li::marker { color: var(--bsu-orange); }
+  </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="31909f4b-23eb-4498-9326-c104f98ce2e6"></script>
 </head>
 
@@ -31,216 +44,512 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    <section class="detail-page-section">
+    <section class="detail-page-section bsu">
       <div class="sm:flex sm:items-start sm:justify-between sm:gap-6 mb-6">
         <div>
           <h2 class="text-3xl font-semibold mb-2">Lean-Controlled Sports Wheelchair</h2>
-          <p class="text-gray-500">Boise State University &mdash; Senior Design &middot; 2026 &middot; Prototype
-            development and integration</p>
+          <p class="text-gray-500">Boise State University &mdash; Senior Design (ME 487 / ECE 480) &middot; 2026
+            &middot; Team LEAN</p>
         </div>
         <img src="https://files.calebhottes.com/Senior%20Design/leanTeamLogo.png"
           alt="Team LEAN logo: the word LEAN beside a hand-drawn figure leaning in a wheelchair"
           class="h-12 w-auto mt-4 sm:mt-0 shrink-0">
       </div>
 
-      <!-- Hero image -->
-      <img src="https://files.calebhottes.com/Senior%20Design/photos/main.jpg"
-        alt="Front view of the lean-controlled sports wheelchair prototype with its seat, green frame, and integrated drivetrain"
-        class="w-full md:w-2/3 lg:w-1/2 h-auto rounded-lg shadow-md mx-auto mb-2" loading="eager">
-      <p class="text-sm text-gray-500 mb-8">Lean-controlled sports wheelchair prototype with the drivetrain,
-        electronics, and seating integrated into the existing frame.</p>
+      <p class="text-xl md:text-2xl font-medium text-gray-800 mb-6">A powered sports wheelchair you drive by
+        <span class="bsu-accent">leaning</span>, so both hands stay free for the game. We designed it, machined
+        it, programmed it, and then took it onto a basketball court and played in it.</p>
 
-      <!-- Riding demonstration -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Lean-Controlled Riding Demo</h3>
-      <p class="detail-page-text">Watch me ride the prototype, controlling the wheelchair by leaning.</p>
+      <!-- Montage -->
       <div class="relative w-full mb-8" style="aspect-ratio: 16 / 9;">
-        <iframe class="absolute top-0 left-0 w-full h-full rounded-lg" src="https://www.youtube.com/embed/rCeJVY24ZxQ"
-          title="Senior design demo: riding the sports wheelchair and controlling it by leaning" loading="lazy"
+        <iframe class="absolute top-0 left-0 w-full h-full rounded-lg shadow-md"
+          src="https://www.youtube.com/embed/BFitrCba7TY"
+          title="LEAN: lean-controlled sports wheelchair, from first idea to the court" loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen></iframe>
       </div>
 
-      <!-- Overview -->
-      <h3 class="text-2xl font-semibold mb-3">Project Overview</h3>
-      <p class="detail-page-text">Our senior design team is developing a motorized sports wheelchair controlled by the
-        athlete's body movements rather than traditional hand propulsion. The goal is to let a wheelchair athlete
-        maneuver during basketball and other court sports without giving up the use of their hands for shooting,
-        passing, and ball handling.</p>
-      <p class="detail-page-text">We are modifying an existing sports wheelchair with a custom drivetrain, motors,
-        batteries, and a pressure-sensing control system. The project requires balancing performance, durability,
-        manufacturability, safety, and the constraints of the wheelchair frame we started from.</p>
-      <div class="mb-6">
-        <a href="https://cad.calebhottes.com/website/index.html?model=senior-deisgn-wheelchair-final" target="_blank"
-          class="see-more-details-button inline-flex items-center">
-          <i class="fas fa-cube mr-2"></i>Open the interactive CAD model
-          <i class="fas fa-external-link-alt ml-2 text-sm"></i></a>
+      <!-- At a glance -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+        <div class="bsu-stat">
+          <p class="text-3xl md:text-4xl font-bold">11 mph</p>
+          <p class="font-semibold">Top speed</p>
+        </div>
+        <div class="bsu-stat">
+          <p class="text-3xl md:text-4xl font-bold">2.7 m/s&sup2;</p>
+          <p class="font-semibold">Acceleration</p>
+        </div>
+        <div class="bsu-stat">
+          <p class="text-3xl md:text-4xl font-bold">6+ hr</p>
+          <p class="font-semibold">Battery life</p>
+        </div>
+        <div class="bsu-stat">
+          <p class="text-3xl md:text-4xl font-bold">11 s</p>
+          <p class="font-semibold">Rider calibration</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 mb-8"><strong class="text-gray-700">Team:</strong> Tristan Phillips, Caleb
+        Hottes, Charles Friley, Braxton McBride, Daniel Titus, Mason Nelson, Dillon Schieve &middot;
+        <strong class="text-gray-700">Sponsors:</strong> Dan McEntire, M.D. and the Challenged Athletes Foundation
+        &middot; <strong class="text-gray-700">Advisors:</strong> Dr. Hannah O'Hern and Brian Higgins</p>
+
+      <!-- The problem -->
+      <h3 class="text-2xl font-semibold mt-8 mb-3">Why Build It</h3>
+      <div class="md:flex md:gap-6 md:items-start">
+        <div class="md:w-3/5">
+          <p class="detail-page-text">In wheelchair basketball, your hands do everything. They push the chair, steer
+            it, and stop it, and they are also supposed to dribble, pass, shoot, and defend. Every push is a moment
+            you are not playing the ball.</p>
+          <p class="detail-page-text">Our sponsor asked for a sports chair driven entirely by upper-body lean: lean
+            forward to go, lean back to stop, lean to the side to turn, and keep both hands for the game. It had to
+            be quick, stable, tough enough for contact, and practical enough to actually take to practice.</p>
+          <p class="detail-page-text">It was ambitious enough that our instructors nearly didn't approve it. They
+            worried a powered, body-controlled chair was too much for a two-semester senior project. We built it
+            anyway, and <strong>it works</strong>.</p>
+        </div>
+        <div class="md:w-2/5" data-mg-auto data-mg-modal-id="mg-why">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/playing-dribble-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/playing-dribble.jpg" data-mg-type="image"
+            alt="A rider in the LEAN chair reaching down to dribble a basketball with both hands free, the chair driven by his lean"
+            class="w-full h-auto rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <p class="text-sm text-gray-500 mt-2">Both hands on the ball, with the chair still under control.</p>
+        </div>
       </div>
 
-      <!-- Engineering challenge -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">The Engineering Challenge</h3>
-      <p class="detail-page-text">The hard part is not the idea &mdash; it is fitting a complete electromechanical
-        drive system onto a frame that was never designed to carry one, without compromising the handling that makes a
-        sports chair worth using. Every custom component has to share space with an existing tube geometry, survive
-        court-sport loads and impacts, remain serviceable, and be something our team can actually manufacture with the
-        tools available to us.</p>
+      <!-- How it works -->
+      <h3 class="text-2xl font-semibold mt-10 mb-4">How the Chair Works</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6" data-mg-auto data-mg-modal-id="mg-how">
+        <div class="bsu-card">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/seat-sensors-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/seat-sensors.jpg" data-mg-type="image"
+            alt="Top-down view of the seat plate with a force sensor near each of its four corners"
+            class="w-full h-56 object-cover rounded-lg shadow-md mb-3 cursor-pointer" loading="lazy">
+          <h4 class="text-xl font-semibold mb-2">Reading the rider's lean</h4>
+          <p class="text-gray-700">Four force sensors sit under the corners of the seat plate. Their readings give
+            the rider's center of pressure, and its shift from a calibrated neutral point says which way, and how
+            hard, they are leaning. We started with a 16-sensor array, then a plus-shaped layout, before landing on
+            four corners: the arrangement that gave consistent readings in every direction.</p>
+        </div>
+        <div class="bsu-card">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/firmware-diagram-1000.png"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/firmware-diagram.png" data-mg-type="image"
+            alt="Firmware block diagram: load sensors and optional remote feed the Teensy 4.1, which calibrates, shapes the response, selects a mode, smooths, and outputs left and right wheel targets"
+            class="w-full h-56 object-contain bg-white rounded-lg shadow-md mb-3 cursor-pointer" loading="lazy">
+          <h4 class="text-xl font-semibold mb-2">Turning lean into motion</h4>
+          <p class="text-gray-700">A Teensy 4.1 samples the sensors every 5 ms and does most of the hard work: a
+            one-second rider calibration, a dead zone so catching a pass doesn't move the chair, response curves
+            that are gentle near neutral but strong at full lean, and compensation for the chair's own
+            acceleration and turns, which shift the rider's weight on their own. Settings save to rider profiles.
+          </p>
+        </div>
+        <div class="bsu-card">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/rear-motors-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/rear-motors.jpg" data-mg-type="image"
+            alt="Rear of the finished chair: two motors with gearboxes on custom aluminum mounts below the seat, belt drives to each wheel"
+            class="w-full h-56 object-cover rounded-lg shadow-md mb-3 cursor-pointer" loading="lazy">
+          <h4 class="text-xl font-semibold mb-2">Putting power to the court</h4>
+          <p class="text-gray-700">Two 450 W brushless motors drive the wheels through 8:1 planetary gearboxes and
+            80:44 timing belts (14.55:1 overall). A pair of VESC 6 controllers run each motor in closed-loop speed
+            control and brake with the motors themselves. Power comes from a 48 V, 30 Ah LiFePO4 battery hidden
+            under the seat.</p>
+        </div>
+        <div class="bsu-card">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/control-panel-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/control-panel.jpg" data-mg-type="image"
+            alt="The chair's side-mounted control panel with mode buttons and knobs"
+            class="w-full h-56 object-cover rounded-lg shadow-md mb-3 cursor-pointer" loading="lazy">
+          <h4 class="text-xl font-semibold mb-2">Built for real use</h4>
+          <p class="text-gray-700">A control panel selects LEAN, REMOTE, ASSIST (powered help while someone pushes),
+            or DISARM (wheels roll freely). There is a red E-stop that cuts the battery, guards over the belts, and
+            drive wheels that come off by hand in seconds, leaving the chair 27 in wide for a car trunk.</p>
+        </div>
+      </div>
+      <div class="bsu-callout rounded-lg p-4 mb-8 md:flex md:items-center md:gap-4">
+        <i class="fas fa-sliders-h text-3xl mb-2 md:mb-0"></i>
+        <p class="text-gray-700 flex-1"><strong>Try it yourself:</strong> drag a rider's weight around the seat and
+          watch the same pipeline the firmware uses turn it into wheel speeds and drive a chair around a court.</p>
+        <a href="https://files.calebhottes.com/Senior%20Design/lean-control-demo.html" target="_blank"
+          class="see-more-details-button inline-flex items-center mt-3 md:mt-0 whitespace-nowrap">Open the
+          demo<i class="fas fa-external-link-alt ml-2 text-sm"></i></a>
+      </div>
 
       <!-- My role -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">My Role: Mechanical Design and Fabrication</h3>
-      <p class="detail-page-text">I have taken a leading role in the mechanical design and fabrication of the
-        wheelchair, particularly the custom drivetrain and motor mounting systems.</p>
-      <p class="detail-page-text">The project has given me extensive hands-on machining experience, including:</p>
-      <ul class="list-disc list-inside detail-page-text space-y-1">
-        <li>Operating a manual lathe and 2-axis CNC mill.</li>
-        <li>Machining components that require close dimensional tolerances.</li>
-        <li>Producing press-fit connections and precision mechanical interfaces.</li>
-        <li>Fabricating and assembling custom drivetrain components.</li>
-        <li>Translating SolidWorks models into physical components.</li>
-        <li>Troubleshooting manufacturing and assembly problems.</li>
-        <li>Making design decisions based on the tools, materials, and realistic fabrication constraints we have.</li>
-      </ul>
-      <p class="detail-page-text mt-4">One of the most valuable lessons has been understanding the difference between a
-        design that works in CAD and one that can be manufactured, assembled, serviced, and operated reliably.</p>
+      <h3 class="text-2xl font-semibold mt-10 mb-3">My Role</h3>
+      <p class="detail-page-text">This was a seven-person team spanning mechanical, electrical, and computer
+        engineering, and my work ran across most of the chair: mechanical design and machining, the control code
+        and on-court tuning, the handheld remote, and team leadership as the project moved into building and
+        testing.</p>
 
-      <!-- Mechanical design -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Mechanical Design</h3>
-      <div class="md:flex md:gap-6 md:items-start">
+      <h4 class="text-xl font-semibold mt-6 mb-2">Mechanical design and machining</h4>
+      <div class="md:flex md:gap-6 md:items-start mb-4">
         <div class="md:w-1/2">
-          <p class="detail-page-text">The wheelchair uses a custom drivetrain built around dual electric motors and a
-            quick-disconnect dog-coupling system.</p>
-          <p class="detail-page-text">Design considerations include shaft alignment, bearings, press fits, mounting
-            geometry, drivetrain durability, assembly access, and integrating custom components with an existing sports
-            wheelchair. The work also requires understanding the relationship between motor performance, gear
-            reduction, available packaging space, and wheelchair dynamics.</p>
-          <p class="detail-page-text">SolidWorks has been used extensively for part design, assemblies, and advanced
-            surface modeling where conventional modeling tools were not sufficient.</p>
+          <p class="detail-page-text">I led much of the mechanical design and did the machining for the chair's
+            custom parts. Everything had to bolt onto a sports chair that was never designed to carry a
+            drivetrain, so the work centered on fitting a complete power system into an existing frame without
+            giving up the way it handles.</p>
+          <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-6">
+            <li>Rear-mounted motor layout, frame clamps, base plate, and box-tube structure</li>
+            <li>Steel dog couplings: teeth cut on the CNC mill, shafts turned on the lathe, welded square in a
+              fixture, and press-fit into the wheel hubs, where a thousandth of an inch decided whether a part
+              held</li>
+            <li>Quick-release wheels redesigned mid-season after the original pins started binding: threaded
+              T-handle retainers that come off by hand, even after a game</li>
+            <li>Sliding-bearing belt idlers, a center rear caster that stopped the chair tipping on launch, and a
+              widened crash bar after a collision</li>
+          </ul>
         </div>
-        <div class="md:w-1/2 mt-4 md:mt-0" id="integration-gallery" data-mg-auto data-mg-modal-id="mg-integration">
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign2-1600.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign2.jpg" data-mg-type="image"
-            alt="The green sports wheelchair frame on a workbench in the shop, partially disassembled with one wheel removed and hand tools and clamps laid out around it"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <p class="text-sm text-gray-500 mt-2">Mechanical integration in progress: adapting the existing sports
-            wheelchair frame to accommodate the motorized drivetrain and custom mounting components. Click to enlarge.
-          </p>
+        <div class="md:w-1/2" data-mg-auto data-mg-modal-id="mg-mech">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/drivetrain-exploded-1000.png"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/drivetrain-exploded.png"
+            data-mg-type="image"
+            alt="Exploded view of the wheel drivetrain: bearings, spacers, 80-tooth pulley, keyed shaft, inner and outer dog clutch halves, wheel hub, and quick-release retainer"
+            class="w-full h-auto bg-white rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <p class="text-sm text-gray-500 mt-2">The wheel drivetrain. Torque goes through the dog clutch, and a
+            separate retainer holds the wheel on, so a wheel comes off without touching the belt.</p>
         </div>
       </div>
 
-      <!-- Teamwork -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Teamwork and Leadership</h3>
-      <p class="detail-page-text">This is a multidisciplinary project involving mechanical, electrical, and computer
-        systems engineering. I have helped lead the mechanical fabrication effort, coordinate responsibilities, and
-        keep us moving toward project milestones.</p>
-      <p class="detail-page-text">That has meant assigning work based on individual strengths, managing differences in
-        experience and working styles, communicating across engineering disciplines, and dealing with coordination and
-        accountability problems as they come up. It has been an important practical experience in technical leadership
-        &mdash; specifically, learning how to keep a diverse engineering team productive while working toward a common
-        technical objective.</p>
+      <!-- Build progress strip -->
+      <p class="font-semibold text-gray-700 mb-2">From shop to court</p>
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-8" data-mg-auto data-mg-modal-id="mg-build">
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/build-sensor-proto-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/build-sensor-proto.jpg"
+            data-mg-type="image" alt="Early breadboard prototype wired to two flat force sensors"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">Early sensor prototypes</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/build-mill-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/build-mill.jpg" data-mg-type="image"
+            alt="An aluminum motor plate clamped on the mill table mid-machining"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">Oct: motor plates on the mill</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/build-motor-plate-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/build-motor-plate.jpg"
+            data-mg-type="image" alt="Finished left motor plate with motor, bearing, and coupling test-fitted"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">First drivetrain test fit</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/build-coupling-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/build-coupling.jpg" data-mg-type="image"
+            alt="A machined and welded steel dog coupling shaft held in hand"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">Welded dog coupling</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/retainer-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/retainer.jpg" data-mg-type="image"
+            alt="The final T-handle wheel retainer threaded through a dog coupling half"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">Dec: T-handle retainer</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/chair-finished-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/chair-finished.jpg" data-mg-type="image"
+            alt="The finished lean-controlled chair, three-quarter view"
+            class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-xs text-gray-500 mt-1">The finished chair</figcaption>
+        </figure>
+      </div>
 
-      <!-- Electronics -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Electronics and Controls</h3>
-      <p class="detail-page-text">Although my primary contribution is mechanical, I have also independently explored
-        embedded electronics and built an ESP32-based controller prototype to support project development. That work
-        has broadened my understanding of microelectronics and hardware integration, and it helps me collaborate more
-        effectively with the electrical and computer systems engineers on the team.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+        <div>
+          <h4 class="text-xl font-semibold mb-2">Code and tuning</h4>
+          <p class="detail-page-text">I wrote the first version of the chair's control code: reading the sensors,
+            finding the lean, and commanding the two motors. As the firmware grew, the team moved to AI-assisted
+            development, and I put my time into tuning. Tuning was where the chair went from &ldquo;moves when you lean&rdquo; to
+            &ldquo;keeps up with a basketball game&rdquo;: we logged every sensor and wheel speed, found the moment
+            a maneuver felt wrong, changed the response, and had the rider run it again.</p>
+        </div>
+        <div data-mg-auto data-mg-modal-id="mg-tune">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/tuning-court-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/tuning-court.jpg" data-mg-type="image"
+            alt="Tuning session on the court: a rider in the chair with a laptop on his lap while a teammate watches"
+            class="w-full h-auto rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <p class="text-sm text-gray-500 mt-2">On-court tuning: ride, log, adjust, repeat.</p>
+        </div>
+      </div>
 
-      <!-- Prototype development -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Prototype Development</h3>
-      <p class="detail-page-text">The project has progressed from conceptual design and engineering analysis into
-        machining, assembly, and prototype integration. The photographs below show the transformation from an existing
-        wheelchair into a modified system with custom structural components, motor mounts, and drivetrain assemblies.
-      </p>
-      <p class="detail-page-text">The chair is still in active development. Full-system performance, durability, and
-        on-court testing have not yet been completed, and the targets we are designing to are design goals rather than
-        measured results.</p>
+      <h4 class="text-xl font-semibold mt-4 mb-2">The Bluetooth remote</h4>
+      <div class="md:flex md:gap-6 md:items-start mb-4">
+        <div class="md:w-1/2 mb-4 md:mb-0" data-mg-auto data-mg-modal-id="mg-remote">
+          <div class="grid grid-cols-2 gap-3">
+            <img src="https://files.calebhottes.com/Senior%20Design/final/remote-800.jpg"
+              data-mg-src="https://files.calebhottes.com/Senior%20Design/final/remote.jpg" data-mg-type="image"
+              alt="The black 3D-printed handheld remote with a joystick, four-digit display, and status LED"
+              class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+            <img src="https://files.calebhottes.com/Senior%20Design/final/remote-inside-800.jpg"
+              data-mg-src="https://files.calebhottes.com/Senior%20Design/final/remote-inside.jpg"
+              data-mg-type="image"
+              alt="Inside the remote: ESP32 on a protoboard, joystick, and connectors in the printed housing"
+              class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          </div>
+        </div>
+        <div class="md:w-1/2">
+          <p class="detail-page-text">I designed and built the chair's handheld remote, which doubled as my
+            Mechatronics final project. It gives the chair a second way to drive: REMOTE mode is handy for moving
+            the chair around, for demos, and for anyone who wants to drive it without sitting in it.</p>
+          <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-6">
+            <li>ESP32 with a joystick, sensitivity knob, 4-digit display, and RGB status LED</li>
+            <li>Custom binary protocol (COBS-framed drive and stop packets) at 100 Hz over Bluetooth</li>
+            <li>Connection state machine, and a watchdog on the chair that zeroes motion if packets stop</li>
+            <li>Housing surface-modeled in SolidWorks and 3D printed</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="text-xl font-semibold mt-4 mb-2">Leadership</h4>
+      <p class="detail-page-text">My leadership role grew in the second semester, as the project moved from design
+        reviews to building, integrating, and testing. Much of it was coordination: helping divide the work, making
+        sure a change on one subsystem reached the people it affected, and keeping testing on track for the
+        showcase.</p>
+
+      <!-- What I learned -->
+      <h3 class="text-2xl font-semibold mt-10 mb-3">What I Learned</h3>
+      <p class="detail-page-text">The biggest thing I took from this project was how much an interdisciplinary team
+        depends on communication. The mechanical, electrical, and software work were constantly affecting each
+        other. Adding the drivetrain changed the wheel pins we needed, and the height of the footrest changed what the
+        seat sensors read. The chair came together because we split the work by strengths and kept each other in the loop. That was
+        something our team was known for, and I learned as much from it as from any technical problem.</p>
+      <p class="detail-page-text">I also learned the difference between a part that works in CAD and one that
+        survives real use. Our first quick-release wheel pins timed perfectly in the shop, then started binding
+        after a few hours of hard play. Redesigning them taught me to test parts the way they will actually be used,
+        and to plan for service and wear from the start.</p>
+      <p class="detail-page-text">Finally, tuning a machine with a person in the loop changed how I think about
+        control systems. When a rider leans back to brake, the deceleration throws them forward, and the sensors
+        read that as letting off the brake. Neither the data logs nor the rider's description explained problems
+        like that on their own. Putting the two together is what made the chair feel natural to drive.</p>
+
+      <!-- Results -->
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Testing and Results: It Works</h3>
+      <div class="md:flex md:gap-6 md:items-start mb-6">
+        <div class="md:w-1/2">
+          <p class="detail-page-text">In a real wheelchair basketball game, our rider drove the chair by lean
+            alone. He accelerated, braked, reversed, and turned with no hands, beat the other players down the
+            court, and had both hands free to defend the basket. After the last round of tuning he felt he could
+            play offense and defense without the chair holding him back. Another rider said it felt like an
+            extension of his body.</p>
+          <p class="detail-page-text">We tested the way it would be used: we played hard on purpose to find what
+            would wear out or break, fixed it, and went back on the court. The chair survived repeated collisions
+            upright and running, played six hours on one charge, and left no marks on the court.</p>
+        </div>
+        <div class="md:w-1/2" data-mg-auto data-mg-modal-id="mg-results">
+          <img src="https://files.calebhottes.com/Senior%20Design/final/arena-1600.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/arena.jpg" data-mg-type="image"
+            alt="The LEAN chair on the court at a Boise State arena wheelchair basketball game, its rider smiling, with players and a crowd behind"
+            class="w-full h-auto rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <p class="text-sm text-gray-500 mt-2">On the court in front of a full arena at a Boise State game in December.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full text-left text-sm md:text-base border border-gray-200 rounded-lg">
+          <thead class="bg-gray-100 text-gray-700">
+            <tr>
+              <th class="p-2">Requirement</th>
+              <th class="p-2">Target</th>
+              <th class="p-2">Result</th>
+              <th class="p-2"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr>
+              <td class="p-2">Drive entirely by lean</td>
+              <td class="p-2">All normal driving</td>
+              <td class="p-2">Forward, reverse, both turns, in a game</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Top speed</td>
+              <td class="p-2">11&ndash;13.5 mph</td>
+              <td class="p-2">11 mph governed</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Turning</td>
+              <td class="p-2">200&deg;/s in 0.5 s</td>
+              <td class="p-2">205&ndash;228&deg;/s</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Controlled stop from top speed</td>
+              <td class="p-2">&le; 3 s</td>
+              <td class="p-2">2.4&ndash;2.5 s</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Battery life</td>
+              <td class="p-2">2 h of play</td>
+              <td class="p-2">6 h with charge left</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Rider calibration</td>
+              <td class="p-2">&le; 5 min</td>
+              <td class="p-2">10.8 s</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Stays upright and running after contact</td>
+              <td class="p-2">No tip, no damage</td>
+              <td class="p-2">Repeated collisions, no failures</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Transport width</td>
+              <td class="p-2">&le; 31.5 in</td>
+              <td class="p-2">27 in, wheels off by hand</td>
+              <td class="p-2"><span class="bsu-met font-semibold">Met</span></td>
+            </tr>
+            <tr>
+              <td class="p-2">Acceleration</td>
+              <td class="p-2">5 m from rest in 1.87 s</td>
+              <td class="p-2">2.24 s (peak 2.74 m/s&sup2;)</td>
+              <td class="p-2"><span class="bsu-accent font-semibold">Software-limited</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="detail-page-text text-base">It isn't perfect. Acceleration came in under an aggressive target,
+        limited by the software rather than the motors, and a drive belt failed before we could re-tune and repeat
+        that test. The drivetrain needed repairs several
+        times because we rode it hard on purpose, and it needs more durability work before regular use. The full
+        list of specifications and test data is in the final report below.</p>
+
+      <!-- Next -->
+      <h3 class="text-2xl font-semibold mt-10 mb-3">What's Next</h3>
+      <p class="detail-page-text">The prototype proved the idea. Turning it into a chair any athlete can use comes
+        down to a few clear steps:</p>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-8">
+        <li>Repair and toughen the drivetrain, starting with the belt retention</li>
+        <li>Adjustable seat height, seat angle, and footrest, so every rider's weight lands on the sensors</li>
+        <li>Auto-tuning, so a new rider doesn't need a session of hand-adjusted settings</li>
+        <li>Fit and tune the chair for the athlete it was built for</li>
+        <li>A lighter battery with a real fuel gauge, and finishing the remaining safety checks</li>
+      </ul>
 
       <!-- Gallery -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Gallery</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8" id="main-gallery" data-mg-auto data-mg-modal-id="mg-main">
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Gallery</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8" id="main-gallery" data-mg-auto
+        data-mg-modal-id="mg-main">
         <figure>
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/cover_left.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/cover_left.jpg" data-mg-type="image"
-            alt="Left side of the wheelchair prototype with a drivetrain cover installed and electronics mounted behind the seat"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <figcaption class="text-sm text-gray-500 mt-2">Left-side drivetrain cover and prototype electronics
-            integration.</figcaption>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/team-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/team.jpg" data-mg-type="image"
+            alt="All seven members of Team LEAN standing with the chair and their poster at the senior design showcase"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Team LEAN at the showcase</figcaption>
         </figure>
         <figure>
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/pulleys_detail.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/pulleys_detail.jpg" data-mg-type="image"
-            alt="Close-up of the belt-driven pulleys, tensioning hardware, and custom aluminum drivetrain mounting plate"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <figcaption class="text-sm text-gray-500 mt-2">Belt-and-pulley drivetrain with custom-machined mounting and
-            tensioning components.</figcaption>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/playing-1-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/playing-1.jpg" data-mg-type="image"
+            alt="A rider leaning low in the chair while driving and handling the ball"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Hands on the ball, chair on the move</figcaption>
         </figure>
         <figure>
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/rear.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/rear.jpg" data-mg-type="image"
-            alt="Rear view of the wheelchair prototype showing the drivetrain, wiring, and electronics platform behind the seat"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <figcaption class="text-sm text-gray-500 mt-2">Rear view of the integrated drivetrain and electronics
-            platform.</figcaption>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/court-team-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/court-team.jpg" data-mg-type="image"
+            alt="Players and teammates on the court during a test session with the chair"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Game-day testing</figcaption>
         </figure>
         <figure>
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign1-800.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign1.jpg" data-mg-type="image"
-            alt="Sports wheelchair prototype with custom aluminium drivetrain mounts and an electric motor fitted to the frame"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <figcaption class="text-sm text-gray-500 mt-2">Wheelchair prototype with custom-fabricated drivetrain and
-            mounting assemblies installed.</figcaption>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/chair-front-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/chair-front.jpg" data-mg-type="image"
+            alt="Front three-quarter view of the finished chair with its red E-stop and seat"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">The finished chair</figcaption>
         </figure>
         <figure>
-          <img src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign2-800.jpg"
-            data-mg-src="https://files.calebhottes.com/Senior%20Design/photos/seniorDesign2.jpg" data-mg-type="image"
-            alt="The wheelchair frame on a shop workbench mid-modification, with a wheel removed and tools laid out"
-            class="w-full h-auto rounded-lg shadow-md" loading="lazy">
-          <figcaption class="text-sm text-gray-500 mt-2">Mechanical integration in progress: adapting the existing
-            sports wheelchair frame to accommodate the motorized drivetrain and custom mounting components.
-          </figcaption>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/chair-finished-side-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/chair-finished-side.jpg"
+            data-mg-type="image" alt="Side view of the finished chair showing the drivetrain and belt guard"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Drivetrain and belt guard</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/electronics-box-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/electronics-box.jpg"
+            data-mg-type="image"
+            alt="The 3D-printed electronics box with the control PCB and motor controllers mounted behind the seat"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Control board and electronics box</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/render-chair-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/render-chair.jpg" data-mg-type="image"
+            alt="SolidWorks render of the complete modified wheelchair"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">The complete CAD model</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/render-drivetrain-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/render-drivetrain.jpg"
+            data-mg-type="image"
+            alt="Color-coded CAD render of the drivetrain with the left wheel hidden, showing motors, pulleys, and couplings"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Drivetrain with the wheel hidden</figcaption>
+        </figure>
+        <figure>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/showcase-poster-800.jpg"
+            data-mg-src="https://files.calebhottes.com/Senior%20Design/final/showcase-poster.jpg"
+            data-mg-type="image" alt="Team members presenting the chair and poster at the senior design showcase"
+            class="w-full h-48 object-cover rounded-lg shadow-md cursor-pointer" loading="lazy">
+          <figcaption class="text-sm text-gray-500 mt-1">Senior Design Showcase, December 2026</figcaption>
         </figure>
       </div>
 
-      <!-- Technical documentation -->
-      <h3 class="text-2xl font-semibold mt-8 mb-3">Technical Documentation</h3>
-      <p class="detail-page-text">The team's CAD model, design report, and control-system demonstration.</p>
-
+      <!-- Documentation -->
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Documentation and Interactive Models</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- modified wheelchair CAD Model -->
+        <div class="project-media">
+          <h4 class="text-xl font-medium mb-2">Final Design Report</h4>
+          <p class="detail-page-text">The complete story in 200 pages: research, analysis, design, firmware, every
+            test, and the bill of materials.</p>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/report-cover.png"
+            alt="Cover page of the LEAN final design report" class="project-media-single-image max-h-80 w-auto">
+          <a href="https://files.calebhottes.com/Senior%20Design/LEAN-Final-Design-Report.pdf" target="_blank"
+            class="see-more-details-button inline-block">Open report (PDF, 66 MB)<i
+              class="fas fa-external-link-alt ml-2"></i></a>
+        </div>
+
+        <div class="project-media">
+          <h4 class="text-xl font-medium mb-2">User and Maintenance Guide</h4>
+          <p class="detail-page-text">How to charge, calibrate, ride, and service the chair, written for the people
+            who will use it.</p>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/guide-cover.png"
+            alt="Cover page of the LEAN wheelchair user guide and maintenance manual"
+            class="project-media-single-image max-h-80 w-auto">
+          <a href="https://files.calebhottes.com/Senior%20Design/LEAN-User-and-Maintenance-Guide.pdf" target="_blank"
+            class="see-more-details-button inline-block">Open guide (PDF)<i
+              class="fas fa-external-link-alt ml-2"></i></a>
+        </div>
+
         <div class="project-media">
           <h4 class="text-xl font-medium mb-2">Interactive CAD Model</h4>
-          <p class="detail-page-text">Explore the 3D CAD model of our design.</p>
-          <img src="https://files.calebhottes.com/Senior%20Design/modifiedThumbnail.png"
-            alt="CAD model of the modified sports wheelchair" class="project-media-single-image" />
-          <a href="https://cad.calebhottes.com/website/?model=senior-design" target="_blank"
-            class="see-more-details-button">Open
-            <i class="fas fa-external-link-alt ml-2"></i></a>
+          <p class="detail-page-text">Spin, zoom, and explore the final SolidWorks assembly in your browser.</p>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/render-colored-800.jpg"
+            alt="Render of the final modified wheelchair CAD model" class="project-media-single-image" />
+          <a href="https://cad.calebhottes.com/website/index.html?model=senior-deisgn-wheelchair-final"
+            target="_blank" class="see-more-details-button inline-block">Open CAD model<i
+              class="fas fa-external-link-alt ml-2"></i></a>
         </div>
 
-        <!-- CDR Report -->
         <div class="project-media">
-          <h4 class="text-xl font-medium mb-2">Critical Design Review</h4>
-          <p class="detail-page-text">My team's (very long) critical design review report. It is a comprehensive
-            listing of all the stuff we did.</p>
-          <img src="https://files.calebhottes.com/Senior%20Design/CDRReportThumbnail.png"
-            alt="First page of the critical design review report" class="project-media-single-image"
-            onclick="openEnlargeableImageModal(this.src)">
-          <a href="https://files.calebhottes.com/Critical%20Design%20Review.pdf" target="_blank"
-            class="see-more-details-button">Open
-            full report<i class="fas fa-external-link-alt ml-2"></i></a>
+          <h4 class="text-xl font-medium mb-2">Lean-Control Demo</h4>
+          <p class="detail-page-text">An interactive walk-through of how four seat sensors become two wheel speeds,
+            following the chair's firmware.</p>
+          <img src="https://files.calebhottes.com/Senior%20Design/final/LeanDemoThumbnail.png"
+            alt="Screenshot of the interactive lean-control demo" class="project-media-single-image" />
+          <a href="https://files.calebhottes.com/Senior%20Design/lean-control-demo.html" target="_blank"
+            class="see-more-details-button inline-block">Open demo<i class="fas fa-external-link-alt ml-2"></i></a>
         </div>
 
-        <!-- interactive control demo.  -->
-        <div class="project-media md:col-span-2">
-          <h4 class="text-xl font-medium mb-2">Pressure Sensor Array Demo</h4>
-          <p class="detail-page-text">Play with the pressure sensing algorithm in an interactive demo (AI generated)
-          </p>
-          <img src="https://files.calebhottes.com/Senior%20Design/ControlDemoThumbnail.png"
-            alt="Screenshot of the interactive pressure sensor array demonstration"
-            class="project-media-single-image" />
-          <a href="https://files.calebhottes.com/Senior%20Design/fsr_centroid_interactive_enhanced.html" target="_blank"
-            class="see-more-details-button">Open
-            <i class="fas fa-external-link-alt ml-2"></i></a>
-        </div>
 
         <!-- Enlargeable Image -->
         <div id="enlargeableImageModal" class="enlargeable-modal">
